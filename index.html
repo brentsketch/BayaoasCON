@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace Church • Events &amp; Announcements</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <section class="welcome-hero" id="top">
+  <img src="/images/church-hero.jpg" alt="Grace Church sanctuary and steeple" class="hero-photo" />
+  <div class="hero-scrim" aria-hidden="true"></div>
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand-logo">Bayaoas Church of the Nazarene</a>
+        
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#top">HOME   </a>
+          <a href="#mission">ABOUT   </a>
+          <a href="#mission">SERMONS   </a>
+          <a href="#announcements-section">EVENTS   </a>
+          <a href="#footer">CONTACT   </a>
+        </nav>
+
+        <div class="topbar-actions">
+          <span id="live-badge" class="live-badge" title="Live updates connection">
+            <span class="pulse-dot"></span>
+            <span id="live-text">LIVE</span>
+          </span>
+          <button type="button" id="toggle-post-btn" class="btn-outline-gold">+ POST UPDATE</button>
+          <a href="#announcements-section" class="btn-bronze">PLAN A VISIT</a>
+        </div>
+      </div>
+    </header>
+    <div class="hero-overlay">
+    <div class="hero-copy">
+      <h1></h1>
+      <!-- <a href="#events" class="btn-bronze btn-lg">WATCH ONLINE</a> -->
+    </div>
+  </div>
+</section>
+
+
+<!-- Hero Welcome Banner with Real Image -->
+    <section id="top" class="HomeImage1">
+      <img
+        src="/images/HomeImage1.jpg"
+        alt="Grace Church steeple under a soft sky"
+        class="hero-photo"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-overlay">
+        <div class="hero-copy">
+          <h1>WELCOME<br />TO OUR CHURCH</h1>
+          <button type="button" id="watch-online-btn" class="btn-bronze btn-lg">WATCH ONLINE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Mission + Laptop Showcase Band -->
+    <section id="mission" class="mission-band">
+      <div class="container mission-grid">
+        <div class="mission-left">
+          <h1 class="mission-heading">Church of the Nazarene</h1>
+          <h2 class="mission-heading">MISSION</h2>
+
+          <p class="mission-statement">
+            making Christlike disciples in the nations—fulfilling the Great Commission through evangelism, holiness, discipleship, and compassion
+          </p>
+
+          <button type="button" id="connect-btn" class="connect-pill">
+            <span class="connect-orb" aria-hidden="true"></span>
+            <span class="connect-word">connect</span>
+          </button>
+        </div>
+
+        <div class="mission-right">
+          <div class="laptop-mockup" aria-label="Church preview on laptop">
+            <div class="laptop-bezel">
+              <div class="laptop-screen">
+                <img
+                  src="/images/HomeImage1.jpg"
+                  alt="Church preview inside laptop screen"
+                  class="screen-photo"
+                />
+              </div>
+            </div>
+            <div class="laptop-base">
+              <div class="laptop-notch"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Welcome Banner -->
+    <section id="top" class="welcome-hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="sky-layer"></div>
+        <div class="tree-left"></div>
+        <div class="tree-right"></div>
+        <div class="steeple-wrap">
+          <div class="spire"></div>
+          <div class="cross-v"></div>
+          <div class="cross-h"></div>
+          <div class="belfry">
+            <span class="arch-win"></span>
+            <span class="arch-win"></span>
+          </div>
+          <div class="church-roof"></div>
+          <div class="church-wall">
+            <span class="side-win"></span>
+            <span class="door-arch"></span>
+            <span class="side-win"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-overlay">
+        <div class="hero-copy">
+          <!-- <h1>WELCOME<br />TO OUR CHURCH</h1> -->
+          <!-- <button type="button" id="watch-online-btn" class="btn-bronze btn-lg">WATCH ONLINE</button> -->
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Live Events & Announcements Feed -->
+    <main id="announcements-section" class="container feed-section">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">CONGREGATION BULLETIN</span>
+          <h2>UPCOMING EVENTS &amp; ANNOUNCEMENTS</h2>
+        </div>
+        <span id="results-count" class="results-count">Showing all updates</span>
+      </div>
+
+      <div class="feed-layout">
+        <div class="feed-main-col">
+          <div id="featured-slot"></div>
+
+          <div class="controls-bar">
+            <div class="filter-bar" role="group" aria-label="Filter by category">
+              <button type="button" class="filter-pill active" data-category="All">All</button>
+              <button type="button" class="filter-pill" data-category="Worship">Worship</button>
+              <button type="button" class="filter-pill" data-category="Youth">Youth</button>
+              <button type="button" class="filter-pill" data-category="Outreach">Outreach</button>
+              <button type="button" class="filter-pill" data-category="Prayer">Prayer</button>
+              <button type="button" class="filter-pill" data-category="Announcement">General</button>
+            </div>
+
+            <div class="search-box">
+              <input type="search" id="search-input" placeholder="Search events..." aria-label="Search events" />
+            </div>
+          </div>
+
+          <div id="feed-grid" class="feed-grid"></div>
+        </div>
+
+        <aside class="feed-side-col">
+          <div class="info-card">
+            <h3>SERVICE TIMES</h3>
+            <ul class="schedule-list">
+              <li>
+                <strong>Sunday Worship</strong>
+                <span>9:00 AM &amp; 11:00 AM • Main Sanctuary</span>
+              </li>
+              <li>
+                <strong>Midweek Prayer</strong>
+                <span>Wednesday • 7:00 PM • Chapel</span>
+              </li>
+              <li>
+                <strong>Youth Fellowship</strong>
+                <span>Friday • 6:30 PM • Fellowship Hall</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>BULLETIN OVERVIEW</h3>
+            <div class="stats-row">
+              <div class="stat-tile">
+                <span id="stat-total" class="stat-num">0</span>
+                <span class="stat-lbl">Updates</span>
+              </div>
+              <div class="stat-tile">
+                <span id="stat-pinned" class="stat-num">0</span>
+                <span class="stat-lbl">Featured</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer id="footer" class="site-footer">
+      <div class="container footer-flex">
+        <span>BAYAOAS CHURCH OF THE NAZARENE • LOVING GOD. LOVING PEOPLE. SERVING THE WORLD.</span>
+        <span>Sundays at 10:00 AM &amp; 12:00 AM</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Toast -->
+  <div id="live-toast" class="live-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Post Announcement Modal -->
+  <div id="post-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">POST NEW ANNOUNCEMENT</h2>
+          <p class="modal-sub">Published updates broadcast live to connected visitors.</p>
+        </div>
+        <button type="button" id="close-post-btn" class="btn-icon" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="announcement-form">
+        <div class="form-group">
+          <label for="title-input">Title</label>
+          <input type="text" id="title-input" placeholder="e.g. Sunday Evening Worship" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="category-input">Category</label>
+            <select id="category-input">
+              <option value="Announcement">General</option>
+              <option value="Worship">Worship</option>
+              <option value="Youth">Youth</option>
+              <option value="Outreach">Outreach</option>
+              <option value="Prayer">Prayer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date-input">Date &amp; Time</label>
+            <input type="text" id="date-input" placeholder="e.g. Sunday • 10:00 AM" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location-input">Location</label>
+          <input type="text" id="location-input" placeholder="e.g. Main Sanctuary" />
+        </div>
+
+        <div class="form-group">
+          <label for="message-input">Details</label>
+          <textarea id="message-input" rows="4" placeholder="Write the announcement details..." required></textarea>
+        </div>
+
+        <div class="form-footer">
+          <label class="checkbox-label">
+            <input type="checkbox" id="pin-input" />
+            <span>Pin as featured</span>
+          </label>
+          <div class="modal-buttons">
+            <button type="button" id="cancel-post-btn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-bronze">Publish</button>
+          </div>
+        </div>
+        <p id="form-status" class="form-status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
