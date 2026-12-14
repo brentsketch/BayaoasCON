@@ -63,25 +63,42 @@ body {
 /* Top Navigation Bar (Overlaid Upper Center of Hero) */
 .topbar {
   position: absolute;
-  top: 0.85rem;
+  top: 1.15rem;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1060px, calc(100% - 2rem));
+  width: min(1080px, calc(100% - 2rem));
   z-index: 10;
-  background: rgba(33, 22, 15, 0.42);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 999px;
-  padding: 0.65rem 1.25rem;
+  background: rgba(32, 22, 14, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  padding: 0.9rem 1.5rem;
 }
 
 .topbar-inner {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+}
+
+.brand-logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink-white);
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.topbar-bottom-row {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.75rem;
   flex-wrap: wrap;
-  padding: 0;
 }
 
 .brand-logo {
@@ -152,6 +169,7 @@ body {
   background: #dc2626;
 }
 
+
 /* Buttons */
 button,
 a.btn-bronze {
@@ -195,9 +213,17 @@ a.btn-bronze {
   font-size: 0.72rem;
 }
 
-.btn-outline-gold:hover {
-  background: var(--bronze-soft);
+.btn-outline-light {
+  background: linear-gradient(180deg, #c19142 0%, var(--bronze) 100%);
+  color: var(--ink-white);
+  border: none;
+  padding: 0.56rem 1.05rem;
+  font-size: 0.74rem;
+  box-shadow: 0 3px 8px rgba(140, 98, 34, 0.25);
 }
+
+
+
 
 .btn-secondary {
   background: var(--bg-warm-tint);
@@ -239,25 +265,26 @@ a.btn-bronze {
   height: 100%;
   background: linear-gradient(
     180deg,
-    rgba(27, 22, 16, 0.45) 0%,
-    rgba(27, 22, 16, 0.22) 45%,
-    rgba(33, 22, 15, 0.42) 100%
+    rgba(24, 18, 13, 0.35) 0%,
+    rgba(24, 18, 13, 0.05) 45%,
+    rgba(20, 14, 9, 0.85) 100%
   );
   z-index: 1;
 }
 
+
 .hero-overlay {
   grid-area: 1 / 1;
+  align-self: end;
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1060px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
-  padding: 6rem 1.5rem 2.5rem;
+  padding: 2rem 1.5rem 2.25rem;
 }
 
 .hero-copy {
@@ -947,10 +974,11 @@ textarea {
     margin-bottom: 0.65rem;
   }
 
-  .btn-bronze.btn-lg {
-    padding: 0.55rem 1.15rem;
-    font-size: 0.72rem;
-  }
+
+.btn-bronze.btn-lg {
+  padding: 0.85rem 1.9rem;
+  font-size: 0.82rem;
+}
 
   .controls-bar,
   .feed-grid,
@@ -958,3 +986,4 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
