@@ -857,6 +857,7 @@ textarea {
 }
 
 /* Responsive */
+/* Responsive */
 @media (max-width: 860px) {
   .mission-grid,
   .feed-layout {
@@ -873,21 +874,32 @@ textarea {
   }
 
   .topbar {
-    border-radius: 16px;
-    padding: 0.65rem 1rem;
+    position: static;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+    background: #2b180d;
+    border: none;
+    border-bottom: 2px solid var(--bronze);
+    padding: 0.75rem 1rem;
   }
 
-  .topbar-inner {
-    gap: 0.65rem 1rem;
+  .welcome-hero {
+    display: flex;
+    flex-direction: column;
   }
 
-  .hero-copy {
-    margin: 0 auto;
+  .hero-photo {
+    position: relative;
+    width: 100%;
+    height: auto;
   }
 
   .hero-overlay {
-    padding-top: 7.5rem;
-    justify-content: center;
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.5rem 1rem 1.25rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(27, 22, 16, 0.72) 100%);
   }
 
   .site-shell {
@@ -897,17 +909,52 @@ textarea {
 }
 
 @media (max-width: 600px) {
+  .topbar-inner {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .brand-logo {
+    font-size: 0.98rem;
+  }
+
+  .nav-links {
+    gap: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.68rem;
+  }
+
+  .topbar-actions {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .topbar-actions .btn-outline-gold,
+  .topbar-actions .btn-bronze {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.66rem;
+  }
+
+  .hero-overlay {
+    padding: 1rem 0.75rem;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .btn-bronze.btn-lg {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.72rem;
+  }
+
   .controls-bar,
   .feed-grid,
   .form-grid {
     grid-template-columns: 1fr;
-  }
-
-  .welcome-hero {
-    min-height: 320px;
-  }
-
-  .hero-copy h1 {
-    font-size: 1.95rem;
   }
 }
