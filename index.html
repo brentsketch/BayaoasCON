@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bayaoas Church • Events &amp; Announcements</title>
+  <title>Bayaoas Church of the Nazarene • Welcome Home</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="site-shell">
-<section class="welcome-hero" id="top">
+    <!-- Hero Banner -->
+    <section class="welcome-hero" id="top">
       <img
         src="./Images/HomeImage1.jpg"
         alt="Bayaoas Church of the Nazarene sanctuary and congregation"
@@ -22,73 +23,76 @@
 
           <nav class="nav-links" aria-label="Primary navigation">
             <a href="#top">HOME</a>
-            <a href="#mission">ABOUT</a>
-            <a href="#mission">SERMONS</a>
+            <a href="#about">ABOUT</a>
+            <a href="#ministries">MINISTRIES</a>
             <a href="#announcements-section">EVENTS</a>
-            <a href="#footer">CONTACT</a>
+            <a href="#visit">VISIT</a>
           </nav>
 
           <div class="topbar-actions">
-            <span id="live-badge" class="live-badge" title="Live updates connection">
+            <span id="live-badge" class="live-badge" title="Static Bulletin Mode">
               <span class="pulse-dot"></span>
-              <span id="live-text">LIVE</span>
+              <span id="live-text">BULLETIN</span>
             </span>
             <button type="button" id="toggle-post-btn" class="btn-outline-gold">+ POST UPDATE</button>
-            <a href="#announcements-section" class="btn-bronze">PLAN A VISIT</a>
+            <a href="#visit" class="btn-bronze">PLAN A VISIT</a>
           </div>
         </div>
       </header>
 
       <div class="container hero-overlay">
         <div class="hero-copy">
-          <!-- <h1>WELCOME<br />TO OUR CHURCH</h1> -->
-          <!-- <button type="button" id="watch-online-btn" class="btn-bronze btn-lg">WATCH ONLINE</button> -->
-        </div>
-      </div>
-    </section>
-
-
-<!-- Hero Welcome Banner with Real Image -->
-    <section id="top" class="HomeImage1">
-      <img
-        src="/images/HomeImage1.jpg"
-        alt=""
-        class="hero-photo"
-      />
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="container hero-overlay">
-        <div class="hero-copy">
+          <p class="hero-kicker">LOVING GOD • LOVING PEOPLE • SERVING THE WORLD</p>
           <h1>WELCOME<br />TO OUR CHURCH</h1>
-          <button type="button" id="watch-online-btn" class="btn-bronze btn-lg">WATCH ONLINE</button>
+          <div class="hero-cta-row">
+            <a href="#visit" class="btn-bronze btn-lg">JOIN US THIS SUNDAY</a>
+            <a href="#announcements-section" class="btn-outline-light btn-lg">VIEW BULLETIN</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Our Mission + Laptop Showcase Band -->
-    <section id="mission" class="mission-band">
+    <!-- Mission & About Band -->
+    <section id="about" class="mission-band">
       <div class="container mission-grid">
         <div class="mission-left">
-          <h1 class="mission-heading">Church of the Nazarene</h1>
-          <h2 class="mission-heading">MISSION</h2>
+          <span class="section-eyebrow">WHO WE ARE</span>
+          <h2 class="mission-heading">Bayaoas Church of the Nazarene</h2>
 
           <p class="mission-statement">
-            making Christlike disciples in the nations—fulfilling the Great Commission through evangelism, holiness, discipleship, and compassion
+            We are a welcoming Christ-centered family in Bayaoas committed to making Christlike disciples in the nations—fulfilling the Great Commission through evangelism, holiness, discipleship, and compassion.
           </p>
 
-          <button type="button" id="connect-btn" class="connect-pill">
-            <span class="connect-orb" aria-hidden="true"></span>
-            <span class="connect-word">connect</span>
-          </button>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <strong>CHRISTIAN</strong>
+              <span>Rooted in historic Christian faith, Scripture, and the transforming grace of Jesus Christ.</span>
+            </div>
+            <div class="pillar-card">
+              <strong>HOLINESS</strong>
+              <span>Believing God calls and empowers believers to live lives of wholehearted love and integrity.</span>
+            </div>
+            <div class="pillar-card">
+              <strong>MISSIONAL</strong>
+              <span>Serving families, neighbors, and communities with practical compassion and hope.</span>
+            </div>
+          </div>
+
+          <div class="mission-actions">
+            <button type="button" id="connect-btn" class="connect-pill">
+              <span class="connect-orb" aria-hidden="true"></span>
+              <span class="connect-word">connect with us</span>
+            </button>
+          </div>
         </div>
 
         <div class="mission-right">
-          <div class="laptop-mockup" aria-label="Church preview on laptop">
+          <div class="laptop-mockup" aria-label="Church congregation preview">
             <div class="laptop-bezel">
               <div class="laptop-screen">
                 <img
                   src="./Images/HomeImage1.jpg"
-                  alt="Church preview inside laptop screen"
+                  alt="Bayaoas Church of the Nazarene congregation"
                   class="screen-photo"
                 />
               </div>
@@ -101,11 +105,46 @@
       </div>
     </section>
 
+    <!-- Ministries Section -->
+    <section id="ministries" class="ministries-band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">GROW &amp; SERVE TOGETHER</span>
+            <h2>CHURCH MINISTRIES</h2>
+          </div>
+          <span class="results-count">A place for every generation</span>
+        </div>
 
+        <div class="ministries-grid">
+          <article class="ministry-card">
+            <span class="ministry-tag">SUNDAYS • 9:00 AM &amp; 11:00 AM</span>
+            <h3>Sunday Worship Service</h3>
+            <p>Heartfelt congregational singing, prayer, and practical Bible preaching for the whole family in the Main Sanctuary.</p>
+          </article>
 
+          <article class="ministry-card">
+            <span class="ministry-tag">SUNDAYS • 9:00 AM</span>
+            <h3>Children's Sunday School</h3>
+            <p>Safe, joyful Bible stories, memory verses, and creative activities helping kids know and love Jesus.</p>
+          </article>
 
+          <article class="ministry-card">
+            <span class="ministry-tag">FRIDAYS • 6:30 PM</span>
+            <h3>Nazarene Youth International (NYI)</h3>
+            <p>High school, college, and young professionals gathering for worship, small groups, games, and mentorship.</p>
+          </article>
 
-    <!-- Live Events & Announcements Feed -->
+          <article class="ministry-card">
+            <span class="ministry-tag">WEDNESDAYS • 7:00 PM</span>
+            <h3>Midweek Prayer &amp; Care</h3>
+            <p>Intercessory prayer, Bible study, and community outreach supporting families across Bayaoas and neighboring barangays.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events & Announcements Bulletin -->
     <main id="announcements-section" class="container feed-section">
       <div class="section-head">
         <div>
@@ -130,7 +169,7 @@
             </div>
 
             <div class="search-box">
-              <input type="search" id="search-input" placeholder="Search events..." aria-label="Search events" />
+              <input type="search" id="search-input" placeholder="Search events or keywords..." aria-label="Search events" />
             </div>
           </div>
 
@@ -139,18 +178,22 @@
 
         <aside class="feed-side-col">
           <div class="info-card">
-            <h3>SERVICE TIMES</h3>
+            <h3>WEEKLY SCHEDULE</h3>
             <ul class="schedule-list">
               <li>
-                <strong>Sunday Worship</strong>
+                <strong>Sunday Morning Worship</strong>
                 <span>9:00 AM &amp; 11:00 AM • Main Sanctuary</span>
               </li>
               <li>
-                <strong>Midweek Prayer</strong>
+                <strong>Sunday School (All Ages)</strong>
+                <span>9:00 AM • Fellowship Rooms</span>
+              </li>
+              <li>
+                <strong>Midweek Prayer Meeting</strong>
                 <span>Wednesday • 7:00 PM • Chapel</span>
               </li>
               <li>
-                <strong>Youth Fellowship</strong>
+                <strong>Youth Fellowship (NYI)</strong>
                 <span>Friday • 6:30 PM • Fellowship Hall</span>
               </li>
             </ul>
@@ -168,15 +211,50 @@
                 <span class="stat-lbl">Featured</span>
               </div>
             </div>
+            <button type="button" id="reset-demo-btn" class="btn-secondary btn-full">Reset Sample Bulletin</button>
           </div>
         </aside>
       </div>
     </main>
 
+    <!-- Plan a Visit & Contact Section -->
+    <section id="visit" class="visit-band">
+      <div class="container visit-grid">
+        <div class="visit-card">
+          <span class="section-eyebrow">NEW HERE?</span>
+          <h2>PLAN YOUR SUNDAY VISIT</h2>
+          <p class="visit-copy">
+            Whether you are exploring faith for the first time or looking for a church family to call home, you are welcome just as you are. Arrive 10–15 minutes early for warm greetings and seating assistance.
+          </p>
+          <ul class="visit-details">
+            <li><strong>Location:</strong> Bayaoas, Urdaneta City, Pangasinan</li>
+            <li><strong>Dress Code:</strong> Come comfortable—smart casual or Sunday best are both welcome</li>
+            <li><strong>For Families:</strong> Children's Sunday School classes run alongside our morning service</li>
+          </ul>
+          <div class="visit-actions">
+            <button type="button" id="visit-connect-btn" class="btn-bronze">SEND A MESSAGE / PRAYER REQUEST</button>
+          </div>
+        </div>
+
+        <div class="visit-card visit-card-dark">
+          <span class="section-eyebrow gold-text">CHURCH LEADERSHIP &amp; CARE</span>
+          <h3>NEED PRAYER OR PASTORAL CARE?</h3>
+          <p class="visit-copy light-copy">
+            Our pastoral team and church board would love to pray with you, answer questions about baptism or membership, or schedule a home visit.
+          </p>
+          <div class="contact-list">
+            <div><strong>Office Hours:</strong> Tuesday – Saturday • 9:00 AM – 4:00 PM</div>
+            <div><strong>Sunday Worship:</strong> 9:00 AM &amp; 11:00 AM</div>
+            <div><strong>Fellowship Meal:</strong> Every First Sunday after 11:00 AM Service</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer id="footer" class="site-footer">
       <div class="container footer-flex">
-        <span>BAYAOAS CHURCH OF THE NAZARENE • LOVING GOD. LOVING PEOPLE. SERVING THE WORLD.</span>
-        <span>Sundays at 10:00 AM &amp; 12:00 AM</span>
+        <span>BAYAOAS CHURCH OF THE NAZARENE • MAKING CHRISTLIKE DISCIPLES IN THE NATIONS</span>
+        <span>Sundays at 9:00 AM &amp; 11:00 AM</span>
       </div>
     </footer>
   </div>
@@ -190,7 +268,7 @@
       <div class="modal-header">
         <div>
           <h2 id="modal-title">POST NEW ANNOUNCEMENT</h2>
-          <p class="modal-sub">Published updates broadcast live to connected visitors.</p>
+          <p class="modal-sub">Saved directly in your browser's local bulletin storage.</p>
         </div>
         <button type="button" id="close-post-btn" class="btn-icon" aria-label="Close modal">✕</button>
       </div>
@@ -198,7 +276,7 @@
       <form id="announcement-form">
         <div class="form-group">
           <label for="title-input">Title</label>
-          <input type="text" id="title-input" placeholder="e.g. Sunday Evening Worship" required />
+          <input type="text" id="title-input" placeholder="e.g. Sunday Communion &amp; Fellowship" required />
         </div>
 
         <div class="form-grid">
@@ -214,7 +292,7 @@
           </div>
           <div class="form-group">
             <label for="date-input">Date &amp; Time</label>
-            <input type="text" id="date-input" placeholder="e.g. Sunday • 10:00 AM" />
+            <input type="text" id="date-input" placeholder="e.g. Sunday • 9:00 AM" />
           </div>
         </div>
 
@@ -239,6 +317,55 @@
           </div>
         </div>
         <p id="form-status" class="form-status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connect / Prayer Request Modal -->
+  <div id="connect-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="connect-modal-title">CONNECT WITH BAYAOAS CHURCH</h2>
+          <p class="modal-sub">Share a prayer request, ask a question, or let us know you're visiting.</p>
+        </div>
+        <button type="button" id="close-connect-btn" class="btn-icon" aria-label="Close connect modal">✕</button>
+      </div>
+
+      <form id="connect-form">
+        <div class="form-group">
+          <label for="visitor-name">Your Name</label>
+          <input type="text" id="visitor-name" placeholder="e.g. Juan Dela Cruz" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="visitor-topic">How can we help?</label>
+            <select id="visitor-topic">
+              <option value="Plan a Sunday Visit">Plan a Sunday Visit</option>
+              <option value="Prayer Request">Prayer Request</option>
+              <option value="Join a Ministry / Small Group">Join a Ministry / Small Group</option>
+              <option value="Pastoral Care / Question">Pastoral Care / Question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="visitor-contact">Contact (Phone or Email)</label>
+            <input type="text" id="visitor-contact" placeholder="Optional" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="visitor-note">Message</label>
+          <textarea id="visitor-note" rows="3" placeholder="Tell us how we can welcome or pray for you..." required></textarea>
+        </div>
+
+        <div class="form-footer">
+          <span class="modal-sub">We look forward to welcoming you!</span>
+          <div class="modal-buttons">
+            <button type="button" id="cancel-connect-btn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-bronze">Send Message</button>
+          </div>
+        </div>
       </form>
     </div>
   </div>
