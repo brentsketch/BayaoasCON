@@ -1,3 +1,52 @@
+const STORAGE_KEY = "bayaoas_church_static_v1";
+
+const DEFAULT_ANNOUNCEMENTS = [
+  {
+    id: 1,
+    title: "Sunday Worship & Holy Communion",
+    category: "Worship",
+    event_date: "Every First Sunday • 10:00 AM & 12:00 PM",
+    location: "Main Sanctuary",
+    message:
+      "Join our church family as we gather around the Lord's Table in worship, prayer, and the preaching of God's Word. Fellowship lunch follows the 12:00 AM service.",
+    is_pinned: 1,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 2,
+    title: "Nazarene Youth International (NYI) Friday Night",
+    category: "Youth",
+    event_date: "Friday • 6:30 PM",
+    location: "Fellowship Hall",
+    message:
+      "All high school, college, and young adults are invited for acoustic worship, interactive Bible study, and fellowship games. Bring a friend!",
+    is_pinned: 0,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 3,
+    title: "Bayaoas Community Compassion & Feeding Outreach",
+    category: "Outreach",
+    event_date: "Saturday • 8:00 AM",
+    location: "Bayaoas Church & Neighborhood",
+    message:
+      "Volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
+    is_pinned: 0,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 4,
+    title: "Midweek Hour of Prayer & Intercession",
+    category: "Prayer",
+    event_date: "Wednesday • 7:00 PM",
+    location: "Camantiles / Main Sanctuary",
+    message:
+      "Come lift up our families, church ministries, students, and community needs together in midweek prayer.",
+    is_pinned: 0,
+    created_at: new Date().toISOString(),
+  },
+];
+
 const liveBadgeEl = document.getElementById("live-badge");
 const liveTextEl = document.getElementById("live-text");
 const liveToastEl = document.getElementById("live-toast");
@@ -8,6 +57,13 @@ const closePostBtn = document.getElementById("close-post-btn");
 const cancelPostBtn = document.getElementById("cancel-post-btn");
 const watchOnlineBtn = document.getElementById("watch-online-btn");
 const connectBtn = document.getElementById("connect-btn");
+const visitConnectBtn = document.getElementById("visit-connect-btn");
+const resetDemoBtn = document.getElementById("reset-demo-btn");
+
+const connectModalEl = document.getElementById("connect-modal");
+const closeConnectBtn = document.getElementById("close-connect-btn");
+const cancelConnectBtn = document.getElementById("cancel-connect-btn");
+const connectFormEl = document.getElementById("connect-form");
 
 const formEl = document.getElementById("announcement-form");
 const titleInput = document.getElementById("title-input");
@@ -34,7 +90,7 @@ let toastTimer = null;
 
 function escapeHtml(text) {
   const div = document.createElement("div");
-  div.textContent = text;
+  div.textContent = text ?? "";
   return div.innerHTML;
 }
 
@@ -49,37 +105,53 @@ function formatDate(isoString) {
 }
 
 function showToast(text) {
+  if (!liveToastEl) return;
   liveToastEl.textContent = text;
   liveToastEl.classList.remove("hidden");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     liveToastEl.classList.add("hidden");
-  }, 4500);
+  }, 4000);
 }
 
 function openModal() {
+  if (!postModalEl) return;
   postModalEl.classList.remove("hidden");
-  titleInput.focus();
+  titleInput?.focus();
 }
 
 function closeModal() {
+  if (!postModalEl) return;
   postModalEl.classList.add("hidden");
-  formStatusEl.textContent = "";
+  if (formStatusEl) formStatusEl.textContent = "";
+}
+
+function saveToStorage(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore storage restrictions
+  }
 }
 
 function sortAnnouncements(list) {
   return [...list].sort((a, b) => {
-    if (b.is_pinned !== a.is_pinned) return b.is_pinned - a.is_pinned;
+    if (Number(b.is_pinned) !== Number(a.is_pinned)) {
+      return Number(b.is_pinned) - Number(a.is_pinned);
+    }
     return b.id - a.id;
   });
 }
 
 function updateStats() {
-  statTotalEl.textContent = announcements.length;
-  statPinnedEl.textContent = announcements.filter((a) => a.is_pinned).length;
+  if (statTotalEl) statTotalEl.textContent = announcements.length;
+  if (statPinnedEl) {
+    statPinnedEl.textContent = announcements.filter((a) => Number(a.is_pinned) === 1).length;
+  }
 }
 
 function renderFeatured() {
+  if (!featuredSlotEl) return;
   const featured = announcements.find((a) => Number(a.is_pinned) === 1);
   if (!featured) {
     featuredSlotEl.innerHTML = "";
@@ -89,11 +161,11 @@ function renderFeatured() {
   const meta = [featured.event_date, featured.location].filter(Boolean).join(" • ");
 
   featuredSlotEl.innerHTML = `
-    <article class="featured-card">
+    <article class="featured-banner featured-card">
       <div class="featured-label">Featured • ${escapeHtml(featured.category)}</div>
       <h3>${escapeHtml(featured.title)}</h3>
-      ${meta ? `<div class="card-meta">${escapeHtml(meta)}</div>` : ""}
-      <p class="card-msg">${escapeHtml(featured.message)}</p>
+      ${meta ? `<div class="card-meta event-sub">${escapeHtml(meta)}</div>` : ""}
+      <p class="card-msg event-body">${escapeHtml(featured.message)}</p>
     </article>
   `;
 }
@@ -109,11 +181,15 @@ function renderFeed() {
       !q ||
       item.title.toLowerCase().includes(q) ||
       item.message.toLowerCase().includes(q) ||
-      item.location.toLowerCase().includes(q);
+      (item.location || "").toLowerCase().includes(q);
     return matchesCat && matchesSearch;
   });
 
-  resultsCountEl.textContent = `Showing ${filtered.length} update${filtered.length === 1 ? "" : "s"}`;
+  if (resultsCountEl) {
+    resultsCountEl.textContent = `Showing ${filtered.length} update${filtered.length === 1 ? "" : "s"}`;
+  }
+
+  if (!feedGridEl) return;
 
   if (filtered.length === 0) {
     feedGridEl.innerHTML = `<div class="event-card" style="grid-column: 1 / -1;"><p>No updates match your current filter.</p></div>`;
@@ -126,16 +202,17 @@ function renderFeed() {
       return `
         <article class="event-card">
           <div>
-            <div class="card-top">
-            <span class="badge-cat badge-${escapeHtml(item.category)}">${escapeHtml(item.category)}</span>              <span class="card-date">${formatDate(item.created_at)}</span>
+            <div class="card-top card-meta-top">
+              <span class="badge-cat badge-${escapeHtml(item.category)}">${escapeHtml(item.category)}</span>
+              <span class="card-date">${formatDate(item.created_at)}</span>
             </div>
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
-            ${meta ? `<div class="card-meta">${escapeHtml(meta)}</div>` : ""}
-            <p class="card-msg">${escapeHtml(item.message)}</p>
+            ${meta ? `<div class="card-meta event-sub">${escapeHtml(meta)}</div>` : ""}
+            <p class="card-msg event-body">${escapeHtml(item.message)}</p>
           </div>
-          <div class="card-bottom">
+          <div class="card-bottom card-actions">
             <span class="pin-label">${Number(item.is_pinned) === 1 ? "Pinned" : ""}</span>
-            <button type="button" class="btn-remove" data-delete-id="${item.id}">Remove</button>
+            <button type="button" class="btn-remove mini-btn" data-delete-id="${item.id}">Remove</button>
           </div>
         </article>
       `;
@@ -143,26 +220,58 @@ function renderFeed() {
     .join("");
 }
 
-async function loadAnnouncements() {
-  const res = await fetch("/announcements");
-  if (!res.ok) throw new Error("Failed to load announcements");
-  announcements = sortAnnouncements(await res.json());
+function loadAnnouncements() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        announcements = sortAnnouncements(parsed);
+        renderFeed();
+        return;
+      }
+    }
+  } catch {
+    // Fallback to defaults
+  }
+
+  announcements = sortAnnouncements(DEFAULT_ANNOUNCEMENTS);
+  saveToStorage(announcements);
   renderFeed();
 }
 
-togglePostBtn.addEventListener("click", openModal);
-closePostBtn.addEventListener("click", closeModal);
-cancelPostBtn.addEventListener("click", closeModal);
+togglePostBtn?.addEventListener("click", openModal);
+closePostBtn?.addEventListener("click", closeModal);
+cancelPostBtn?.addEventListener("click", closeModal);
 
-watchOnlineBtn.addEventListener("click", () => {
-  showToast("Sunday livestream opens at 9:00 AM & 11:00 AM.");
+watchOnlineBtn?.addEventListener("click", () => {
+  showToast("Sunday worship opens at 10:00 AM & 12:00 PM.");
 });
 
-connectBtn.addEventListener("click", () => {
-  document.getElementById("announcements-section").scrollIntoView({ behavior: "smooth" });
+connectBtn?.addEventListener("click", () => {
+  if (connectModalEl) {
+    connectModalEl.classList.remove("hidden");
+  } else {
+    document.getElementById("announcements-section")?.scrollIntoView({ behavior: "smooth" });
+  }
 });
 
-postModalEl.addEventListener("click", (e) => {
+visitConnectBtn?.addEventListener("click", () => {
+  connectModalEl?.classList.remove("hidden");
+});
+
+closeConnectBtn?.addEventListener("click", () => connectModalEl?.classList.add("hidden"));
+cancelConnectBtn?.addEventListener("click", () => connectModalEl?.classList.add("hidden"));
+
+connectFormEl?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("visitor-name")?.value.trim();
+  connectFormEl.reset();
+  connectModalEl?.classList.add("hidden");
+  showToast(`Thank you, ${name || "friend"}! Your message has been received.`);
+});
+
+postModalEl?.addEventListener("click", (e) => {
   if (e.target === postModalEl) closeModal();
 });
 
@@ -170,78 +279,78 @@ filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    activeCategory = btn.dataset.category;
+    activeCategory = btn.dataset.category || "All";
     renderFeed();
   });
 });
 
-searchInput.addEventListener("input", (e) => {
+searchInput?.addEventListener("input", (e) => {
   searchQuery = e.target.value.trim();
   renderFeed();
 });
 
-formEl.addEventListener("submit", async (e) => {
+formEl?.addEventListener("submit", (e) => {
   e.preventDefault();
-  formStatusEl.textContent = "";
+  if (formStatusEl) formStatusEl.textContent = "";
 
-  const payload = {
-    title: titleInput.value.trim(),
-    category: categoryInput.value,
-    event_date: dateInput.value.trim(),
-    location: locationInput.value.trim(),
-    message: messageInput.value.trim(),
-    is_pinned: pinInput.checked,
+  const title = titleInput?.value.trim() || "";
+  const category = categoryInput?.value || "Announcement";
+  const eventDate = dateInput?.value.trim() || "";
+  const location = locationInput?.value.trim() || "Bayaoas Church";
+  const message = messageInput?.value.trim() || "";
+  const isPinned = pinInput?.checked ? 1 : 0;
+
+  if (!title || !message) {
+    if (formStatusEl) formStatusEl.textContent = "Please fill in Title and Details.";
+    return;
+  }
+
+  if (isPinned === 1) {
+    announcements = announcements.map((a) => ({ ...a, is_pinned: 0 }));
+  }
+
+  const newItem = {
+    id: Date.now(),
+    title,
+    category,
+    event_date: eventDate,
+    location,
+    message,
+    is_pinned: isPinned,
+    created_at: new Date().toISOString(),
   };
 
-  try {
-    const res = await fetch("/announcements", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Could not publish");
-    formEl.reset();
-    closeModal();
-  } catch (err) {
-    formStatusEl.textContent = err.message;
-  }
+  announcements = sortAnnouncements([newItem, ...announcements]);
+  saveToStorage(announcements);
+  renderFeed();
+
+  formEl.reset();
+  closeModal();
+  showToast(`Published: ${newItem.title}`);
 });
 
-feedGridEl.addEventListener("click", async (e) => {
+feedGridEl?.addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-delete-id]");
   if (!btn) return;
-  await fetch(`/announcements/${btn.dataset.deleteId}`, { method: "DELETE" });
+  const id = Number(btn.dataset.deleteId);
+  announcements = announcements.filter((a) => a.id !== id);
+  saveToStorage(announcements);
+  renderFeed();
+  showToast("Announcement removed.");
 });
 
-function connectLiveUpdates() {
-  const source = new EventSource("/stream");
+resetDemoBtn?.addEventListener("click", () => {
+  announcements = sortAnnouncements(DEFAULT_ANNOUNCEMENTS);
+  saveToStorage(announcements);
+  activeCategory = "All";
+  searchQuery = "";
+  if (searchInput) searchInput.value = "";
+  filterButtons.forEach((b) => b.classList.toggle("active", b.dataset.category === "All"));
+  renderFeed();
+  showToast("Sample church bulletin restored.");
+});
 
-  source.onopen = () => {
-    liveTextEl.textContent = "LIVE";
-    liveBadgeEl.classList.remove("offline");
-  };
-
-  source.onerror = () => {
-    liveTextEl.textContent = "OFFLINE";
-    liveBadgeEl.classList.add("offline");
-  };
-
-  source.addEventListener("new-announcement", (event) => {
-    const item = JSON.parse(event.data);
-    if (!announcements.some((a) => a.id === item.id)) {
-      announcements = sortAnnouncements([item, ...announcements]);
-      renderFeed();
-    }
-    showToast(`New announcement: ${item.title}`);
-  });
-
-  source.addEventListener("deleted-announcement", (event) => {
-    const { id } = JSON.parse(event.data);
-    announcements = announcements.filter((a) => a.id !== id);
-    renderFeed();
-  });
-}
+if (liveTextEl) liveTextEl.textContent = "BULLETIN";
+liveBadgeEl?.classList.remove("offline");
 
 loadAnnouncements();
-connectLiveUpdates();
