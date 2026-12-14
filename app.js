@@ -23,17 +23,17 @@ const DEFAULT_ANNOUNCEMENTS = [
     is_pinned: 0,
     created_at: new Date().toISOString(),
   },
-  {
-    id: 3,
-    title: "Bayaoas Community Compassion & Feeding Outreach",
-    category: "Outreach",
-    event_date: "Saturday • 8:00 AM",
-    location: "Bayaoas Church & Neighborhood",
-    message:
-      "Volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
-    is_pinned: 0,
-    created_at: new Date().toISOString(),
-  },
+ // {
+  //  id: 3,
+  //  title: "Bayaoas Community Compassion & Feeding Outreach",
+  //  category: "Outreach",
+   // event_date: "Saturday • 8:00 AM",
+  //  location: "Bayaoas Church & Neighborhood",
+  //  message:
+   //   "Volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
+   // is_pinned: 0,
+    //created_at: new Date().toISOString(),
+ // },
   {
     id: 4,
     title: "Midweek Hour of Prayer & Intercession",
