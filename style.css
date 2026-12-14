@@ -230,7 +230,7 @@ a.btn-bronze {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 22% 38%;
+  object-position: center 35%;
   z-index: 0;
 }
 
