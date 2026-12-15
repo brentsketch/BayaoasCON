@@ -5,10 +5,10 @@ const DEFAULT_ANNOUNCEMENTS = [
     id: 1,
     title: "Sunday Worship & Holy Communion",
     category: "Worship",
-    event_date: "Every First Sunday • 10:00 AM & 12:00 PM",
+    event_date: "Every First Sunday • 10:00 AM - 12:00 PM",
     location: "Main Sanctuary",
     message:
-      "Join our church family as we gather around the Lord's Table in worship, prayer, and the preaching of God's Word. Fellowship lunch follows the 12:00 AM service.",
+      "Join our church family as we gather around the Lord's Table in worship, prayer, and the preaching of God's Word. Fellowship lunch follows after service.",
     is_pinned: 1,
     created_at: new Date().toISOString(),
   },
@@ -23,17 +23,17 @@ const DEFAULT_ANNOUNCEMENTS = [
     is_pinned: 0,
     created_at: new Date().toISOString(),
   },
- // {
-  //  id: 3,
-  //  title: "Bayaoas Community Compassion & Feeding Outreach",
-  //  category: "Outreach",
-   // event_date: "Saturday • 8:00 AM",
-  //  location: "Bayaoas Church & Neighborhood",
-  //  message:
-   //   "Volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
-   // is_pinned: 0,
-    //created_at: new Date().toISOString(),
- // },
+  {
+    id: 3,
+    title: "Bayaoas Community Compassion & Feeding Outreach",
+    category: "Outreach",
+    event_date: "Saturday • 8:00 AM",
+    location: "Bayaoas Church & Neighborhood",
+    message:
+      "Volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
+    is_pinned: 0,
+    created_at: new Date().toISOString(),
+  },
   {
     id: 4,
     title: "Midweek Hour of Prayer & Intercession",
@@ -245,7 +245,7 @@ closePostBtn?.addEventListener("click", closeModal);
 cancelPostBtn?.addEventListener("click", closeModal);
 
 watchOnlineBtn?.addEventListener("click", () => {
-  showToast("Sunday worship opens at 10:00 AM & 12:00 PM.");
+  showToast("Sunday worship opens at 10:00 AM - 12:00 PM.");
 });
 
 connectBtn?.addEventListener("click", () => {
@@ -354,3 +354,70 @@ if (liveTextEl) liveTextEl.textContent = "BULLETIN";
 liveBadgeEl?.classList.remove("offline");
 
 loadAnnouncements();
+
+// Hero Image Slider (Add new filenames from your Images/ folder here)
+const HERO_IMAGES = [
+  {
+    src: "./Images/HomeImage1.jpg",
+    alt: "Bayaoas Church of the Nazarene sanctuary and congregation",
+  },
+  {
+    src: "./Images/HomeImage2.jpg",
+    alt: "Sunday worship and fellowship at Bayaoas Church",
+  },
+  {
+    src: "./Images/HomeImage3.png",
+    alt: "Bayaoas Church community ministry",
+  },
+  {
+      src: "./Images/HomeImage4.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+];
+
+let currentSlide = 0;
+const heroImgEl = document.getElementById("hero-slide-img");
+const heroPrevBtn = document.getElementById("hero-prev-btn");
+const heroNextBtn = document.getElementById("hero-next-btn");
+const heroDotsEl = document.getElementById("hero-dots");
+
+function renderHeroDots() {
+  if (!heroDotsEl) return;
+  heroDotsEl.innerHTML = HERO_IMAGES.map(
+    (_, idx) =>
+      `<button type="button" class="hero-dot ${idx === currentSlide ? "active" : ""}" data-slide="${idx}" aria-label="Show photo ${idx + 1}"></button>`
+  ).join("");
+}
+
+function goToSlide(index) {
+  if (!heroImgEl || HERO_IMAGES.length === 0) return;
+  currentSlide = (index + HERO_IMAGES.length) % HERO_IMAGES.length;
+  const nextPhoto = HERO_IMAGES[currentSlide];
+
+  heroImgEl.classList.add("is-fading");
+  setTimeout(() => {
+    heroImgEl.src = nextPhoto.src;
+    heroImgEl.alt = nextPhoto.alt;
+    heroImgEl.classList.remove("is-fading");
+  }, 150);
+
+  renderHeroDots();
+}
+
+heroPrevBtn?.addEventListener("click", () => goToSlide(currentSlide - 1));
+heroNextBtn?.addEventListener("click", () => goToSlide(currentSlide + 1));
+
+heroDotsEl?.addEventListener("click", (e) => {
+  const dot = e.target.closest("[data-slide]");
+  if (!dot) return;
+  goToSlide(Number(dot.dataset.slide));
+});
+
+// Keyboard Left/Right Arrow Support
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea, select")) return;
+  if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+  if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+});
+
+renderHeroDots();
