@@ -11,49 +11,56 @@
     <!-- Hero Banner -->
     <section class="welcome-hero" id="top">
       <img
+        id="hero-slide-img"
         src="./Images/HomeImage1.jpg"
         alt="Bayaoas Church of the Nazarene sanctuary and congregation"
         class="hero-photo"
       />
       <div class="hero-scrim" aria-hidden="true"></div>
 
+      <!-- Previous / Next Controls -->
+      <button type="button" id="hero-prev-btn" class="hero-nav-btn hero-prev" aria-label="Previous photo">&#10094;</button>
+      <button type="button" id="hero-next-btn" class="hero-nav-btn hero-next" aria-label="Next photo">&#10095;</button>
+
+      <!-- Floating Topbar -->
       <header class="topbar">
         <div class="container topbar-inner">
           <a href="#top" class="brand-logo">Bayaoas Church of the Nazarene</a>
 
           <div class="topbar-bottom-row">
-           <nav class="nav-links" aria-label="Primary navigation">
-             <a href="#top">HOME</a>
-             <a href="#about">ABOUT</a>
-             <a href="#ministries">MINISTRIES</a>
-             <a href="#announcements-section">EVENTS</a>
-             <a href="#visit">VISIT</a>
-          </nav>
+            <nav class="nav-links" aria-label="Primary navigation">
+              <a href="#top">HOME</a>
+              <a href="#about">ABOUT</a>
+              <a href="#ministries">MINISTRIES</a>
+              <a href="#announcements-section">EVENTS</a>
+              <a href="#visit">VISIT</a>
+            </nav>
 
-          <div class="topbar-actions">
-            <span id="live-badge" class="live-badge" title="Static Bulletin Mode">
-              <span class="pulse-dot"></span>
-              <span id="live-text">BULLETIN</span>
-            </span>
-            <button type="button" id="toggle-post-btn" class="btn-outline-gold">+ POST UPDATE</button>
-            <a href="#visit" class="btn-bronze">PLAN A VISIT</a>
+            <div class="topbar-actions">
+              <span id="live-badge" class="live-badge" title="Static Bulletin Mode">
+                <span class="pulse-dot"></span>
+                <span id="live-text">BULLETIN</span>
+              </span>
+              <button type="button" id="toggle-post-btn" class="btn-outline-gold">+ POST UPDATE</button>
+              <a href="#visit" class="btn-bronze">PLAN A VISIT</a>
+            </div>
           </div>
-         </div>
         </div>
       </header>
 
+      <!-- Bottom-Centered Welcome Overlay + Slide Dots -->
       <div class="container hero-overlay">
         <div class="hero-copy">
           <p class="hero-kicker">LOVING GOD • LOVING PEOPLE • SERVING THE WORLD</p>
           <h1>WELCOME<br />TO OUR CHURCH</h1>
           <div class="hero-cta-row">
             <a href="#visit" class="btn-bronze btn-lg">JOIN US THIS SUNDAY</a>
-            <a href="#announcements-section" class="btn-bronze btn-lg">VIEW BULLETIN</a>
+            <a href="#announcements-section" class="btn-outline-light btn-lg">VIEW BULLETIN</a>
           </div>
+          <div id="hero-dots" class="hero-dots" aria-label="Slide indicators"></div>
         </div>
       </div>
     </section>
-
     <!-- Mission & About Band -->
     <section id="about" class="mission-band">
       <div class="container mission-grid">
@@ -120,7 +127,7 @@
 
         <div class="ministries-grid">
           <article class="ministry-card">
-            <span class="ministry-tag">SUNDAYS • 10:00 AM &amp; 12:00 PM</span>
+            <span class="ministry-tag">SUNDAYS • 10:00 AM - 12:00 PM</span>
             <h3>Sunday Worship Service</h3>
             <p>Heartfelt congregational singing, prayer, and practical Bible preaching for the whole family in the Main Sanctuary.</p>
           </article>
@@ -184,7 +191,7 @@
             <ul class="schedule-list">
               <li>
                 <strong>Sunday Morning Worship</strong>
-                <span>10:00 AM &amp; 12:00 PM • Bayaoas Church</span>
+                <span>10:00 AM - 12:00 PM • Bayaoas Church</span>
               </li>
               <li>
                 <strong>Midweek Prayer Meeting</strong>
@@ -242,7 +249,7 @@
           </p>
           <div class="contact-list">
             <!-- <div><strong>Office Hours:</strong> Tuesday – Saturday • 10:00 AM – 4:00 PM</div> -->
-            <div><strong>Sunday Worship:</strong> 10:00 AM &amp; 10:00 AM</div>
+            <div><strong>Sunday Worship:</strong> 10:00 AM - 12:00 PM</div>
             <div><strong>Sunday Potluck:</strong> Every last Sunday of the month after Service</div>
           </div>
         </div>
@@ -252,7 +259,7 @@
     <footer id="footer" class="site-footer">
       <div class="container footer-flex">
         <span>BAYAOAS CHURCH OF THE NAZARENE • MAKING CHRISTLIKE DISCIPLES IN THE NATIONS</span>
-        <span>Sundays at 10:00 AM &amp; 12:00 PM</span>
+        <span>Sundays at 10:00 AM - 12:00 PM</span>
       </div>
     </footer>
   </div>
