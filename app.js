@@ -421,3 +421,100 @@ document.addEventListener("keydown", (e) => {
 });
 
 renderHeroDots();
+
+const ADMIN_SESSION_KEY = "bayaoas_admin_unlocked_v1";
+const ADMIN_PIN = "2026"; // Demo gate only (visible in client JS on GitHub Pages)
+
+const adminToggleBtn = document.getElementById("admin-toggle-btn");
+const connectStatusEl = document.getElementById("connect-status");
+const connectSubmitBtn = document.getElementById("connect-submit-btn");
+
+function isAdminUnlocked() {
+  try {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function syncAdminUI() {
+  const unlocked = isAdminUnlocked();
+  document.body.classList.toggle("admin-enabled", unlocked);
+
+  if (adminToggleBtn) {
+    adminToggleBtn.textContent = unlocked ? "Admin Mode: On (Lock)" : "Admin Mode: Off";
+  }
+
+  if (!unlocked && postModalEl && !postModalEl.classList.contains("hidden")) {
+    closeModal();
+  }
+}
+
+adminToggleBtn?.addEventListener("click", () => {
+  if (isAdminUnlocked()) {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    syncAdminUI();
+    showToast("Admin Mode locked. Bulletin is now read-only.");
+    return;
+  }
+
+  const enteredPin = window.prompt("Enter church admin PIN to unlock bulletin posting:");
+  if (enteredPin === null) return;
+
+  if (enteredPin.trim() === ADMIN_PIN) {
+    sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+    syncAdminUI();
+    showToast("Admin Mode unlocked for this browser tab.");
+  } else {
+    showToast("Incorrect admin PIN.");
+  }
+});
+
+togglePostBtn?.addEventListener("click", () => {
+  if (!isAdminUnlocked()) {
+    showToast("Turn on Admin Mode in the footer to post updates.");
+    return;
+  }
+  openModal();
+});
+
+connectFormEl?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (connectStatusEl) connectStatusEl.textContent = "Sending...";
+  if (connectSubmitBtn) connectSubmitBtn.disabled = true;
+
+  const formData = new FormData(connectFormEl);
+  const accessKey = String(formData.get("access_key") || "").trim();
+
+  try {
+    if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      throw new Error("Add your Web3Forms access key in index.html to enable email delivery.");
+    }
+
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(Object.fromEntries(formData.entries())),
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Could not send your request.");
+    }
+
+    const visitorName = String(formData.get("name") || "friend").trim();
+    connectFormEl.reset();
+    if (connectStatusEl) connectStatusEl.textContent = "";
+    connectModalEl?.classList.add("hidden");
+    showToast(`Thank you, ${visitorName}! Your prayer request was emailed to the church.`);
+  } catch (err) {
+    if (connectStatusEl) {
+      connectStatusEl.textContent = err.message || "Unable to send right now.";
+    }
+  } finally {
+    if (connectSubmitBtn) connectSubmitBtn.disabled = false;
+  }
+});
+
+// Initialize Admin Mode state on load
+syncAdminUI();
