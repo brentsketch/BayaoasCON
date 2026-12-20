@@ -1036,8 +1036,64 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .search-box,
+ .search-box,
   .search-box input {
     width: 100%;
+  }
+} /* <-- Close the @media (max-width: 600px) block HERE */
+
+/* Now these apply to ALL screen sizes (desktop, tablet, and mobile) */
+.site-footer .footer-admin-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3d999;
+  border: 1px solid rgba(243, 217, 153, 0.45);
+  padding: 0.35rem 0.8rem;
+}
+
+.site-footer .footer-admin-btn:hover {
+  background: rgba(243, 217, 153, 0.18);
+  color: #ffffff;
+  border-color: #f3d999;
+}
+
+/* Hide bulletin editing actions for regular visitors */
+body:not(.admin-enabled) #toggle-post-btn,
+body:not(.admin-enabled) [data-delete-id] {
+  display: none !important;
+}
+
+.map-wrapper {
+  margin-top: 1.5rem;
+}
+
+.mini-map-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 1rem;
+}
+
+.mini-map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 600px) {
+  .map-card {
+    aspect-ratio: 4 / 3;
   }
 }
